@@ -34,7 +34,8 @@ function addMessage(text, who = 'user') {
 // Voice output: AYAN AI speaks
 function speakText(text) {
   if (!('speechSynthesis' in window)) {
-    alert('Voice output is not supported in this browser.');
+      console.log('Speech synthesis not
+supported');                  
     return;
   }
 
