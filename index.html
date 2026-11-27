@@ -1,58 +1,28 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#090d20">
-  <meta name="description" content="AYAN AI — your personal AI workspace">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="assets/icon-192.png">
-  <link rel="stylesheet" href="styles.css">
-  <title>AYAN AI</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d18"><meta name="description" content="AYAN AI personal assistant">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<title>AYAN AI</title>
 </head>
 <body>
-  <div class="ambient a"></div><div class="ambient b"></div>
-  <main class="shell">
-    <header class="topbar">
-      <div class="brandmark">✦</div>
-      <div class="brand"><strong>AYAN AI</strong><small>YOUR PERSONAL AI SPACE</small></div>
-      <button class="iconbtn" id="settingsOpen" aria-label="Settings">⚙</button>
-    </header>
-
-    <section class="welcome">
-      <div class="eyebrow"><span class="pulse"></span> READY WHEN YOU ARE</div>
-      <h1>Good to see you,<br><span>Ayan.</span></h1>
-      <p>What would you like to explore today?</p>
-    </section>
-
-    <section class="quickgrid" aria-label="Quick prompts">
-      <button class="quick" data-prompt="Help me understand a topic step by step."><span>✧</span><b>Study buddy</b><small>Learn step by step</small></button>
-      <button class="quick" data-prompt="Help me write and improve this text: "><span>✎</span><b>Writing</b><small>Make words clearer</small></button>
-      <button class="quick" data-prompt="Give me creative ideas for: "><span>✺</span><b>Ideas</b><small>Think creatively</small></button>
-      <button class="quick" data-prompt="Translate this text and explain the meaning: "><span>文</span><b>Translate</b><small>Understand languages</small></button>
-    </section>
-
-    <section class="chatpanel">
-      <div class="chathead"><div><span class="orb">✦</span><b>Conversation</b></div><span class="online">● PREVIEW MODE</span></div>
-      <div id="messages" class="messages" aria-live="polite">
-        <div class="msg assistant"><div class="avatar">✦</div><div class="bubble">Hi Ayan! I'm your AYAN AI preview. Try a quick prompt or type a message below.</div></div>
-      </div>
-      <form id="chatForm" class="composer">
-        <textarea id="prompt" rows="1" placeholder="Message AYAN AI…" aria-label="Message"></textarea>
-        <button class="send" type="submit" aria-label="Send">↑</button>
-      </form>
-      <div class="fineprint">Preview replies are local examples. Connect a secure AI service to enable live answers.</div>
-    </section>
-    <footer>MADE FOR CURIOSITY <span>✦</span></footer>
-  </main>
-
-  <dialog id="settings">
-    <form method="dialog" class="modalhead"><div><span class="orb">✦</span><b>AYAN AI Settings</b></div><button class="iconbtn">✕</button></form>
-    <p class="muted">This iPad version runs as a web app. Live AI requires a secure server connection; don't paste private API keys into a public webpage.</p>
-    <div class="settingrow"><span>Appearance</span><b>Midnight glass</b></div>
-    <div class="settingrow"><span>Version</span><b>1.0 preview</b></div>
-    <button class="wide" id="clearChat" type="button">Clear conversation</button>
-  </dialog>
-  <script src="app.js"></script>
-</body>
-</html>
+<div class="app-shell">
+<header class="topbar"><div class="brand"><div class="logo">✦</div><div><b>AYAN AI</b><small>YOUR PERSONAL AI SPACE</small></div></div><button id="themeBtn" class="icon-btn" aria-label="Change theme">☼</button></header>
+<main>
+<section class="welcome" id="welcome"><div class="eyebrow"><span class="pulse"></span> READY WHEN YOU ARE</div><h1>Good to see you,<br><span>Ayan.</span></h1><p>What would you like to explore today?</p>
+<div class="quick-grid">
+<button class="quick" data-prompt="Help me plan a productive study day."><span>✧</span><b>Study buddy</b><small>Plan my day</small></button>
+<button class="quick" data-prompt="Explain a difficult topic in simple steps."><span>⌁</span><b>Learning</b><small>Make ideas clear</small></button>
+<button class="quick" data-prompt="Help me improve this piece of writing."><span>✎</span><b>Writing</b><small>Think creatively</small></button>
+<button class="quick" data-prompt="Give me a few useful ideas for my next project."><span>◈</span><b>Ideas</b><small>Brainstorm</small></button>
+</div></section>
+<section class="chat-panel"><div class="chat-head"><div><b>Conversation</b><small id="status">Local assistant mode</small></div><button id="clearBtn" class="subtle">Clear chat</button></div><div id="messages" class="messages"><div class="message assistant"><div class="avatar">✦</div><div class="bubble">Hi! I'm AYAN AI. I can help organize your thoughts, prepare prompts, and use the tools below. Live AI replies are not connected yet.</div></div></div>
+<div class="composer"><textarea id="prompt" rows="1" placeholder="Message AYAN AI..." aria-label="Message AYAN AI"></textarea><button id="micBtn" class="icon-btn" title="Voice input">🎙</button><button id="sendBtn" class="send">↑</button></div>
+<div class="tool-row"><button id="speakBtn">🔊 Read latest</button><button id="photoBtn">＋ Add photo</button><button id="imageBtn">✧ Image studio</button><input id="photoInput" type="file" accept="image/*" hidden></div>
+</section>
+<section class="studio" id="studio"><div class="section-title"><div><span class="eyebrow">CREATIVE SPACE</span><h2>Image studio</h2></div><span class="pill">Preview mode</span></div><p class="muted">Choose a photo to preview it here. AI-powered editing and image generation need a secure AI connection later.</p><div class="preview" id="preview"><span>✧</span><small>Your image preview will appear here</small></div><div class="studio-actions"><button id="choosePhoto" class="secondary">Choose photo</button><button id="removePhoto" class="secondary">Remove photo</button></div></section>
+<section class="studio writing"><div class="section-title"><div><span class="eyebrow">QUICK TOOLS</span><h2>Writing desk</h2></div></div><p class="muted">Local templates to help you get started. These do not call an AI model.</p><div class="template-grid"><button data-template="Make a clear study plan for today with short breaks.">Study plan</button><button data-template="Create a simple outline for a YouTube study vlog.">Video outline</button><button data-template="Turn these notes into a neat checklist: ">Checklist</button><button data-template="Help me draft a polite message about: ">Draft message</button></div></section>
+</main><footer>AYAN AI · A personal project · Live AI connection not enabled</footer>
+</div><script src="app.js"></script>
+</body></html>
