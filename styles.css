@@ -11,13 +11,9 @@
   --accent2: #48c8ff;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -30,9 +26,7 @@ body {
     var(--bg);
 }
 
-button, textarea {
-  font: inherit;
-}
+button, textarea { font: inherit; }
 
 button {
   color: inherit;
@@ -82,10 +76,7 @@ button:hover {
   font-size: 22px;
 }
 
-.brand b {
-  display: block;
-  letter-spacing: 2px;
-}
+.brand b { display: block; letter-spacing: 2px; }
 
 .brand small {
   color: var(--muted);
@@ -163,9 +154,7 @@ h1 span {
   margin-bottom: 18px;
 }
 
-.quick b, .quick small {
-  display: block;
-}
+.quick b, .quick small { display: block; }
 
 .quick small {
   color: var(--muted);
@@ -231,9 +220,7 @@ h1 span {
   overflow-wrap: anywhere;
 }
 
-.message.user {
-  flex-direction: row-reverse;
-}
+.message.user { flex-direction: row-reverse; }
 
 .message.user .bubble {
   background: rgba(139,124,255,.17);
@@ -262,9 +249,7 @@ h1 span {
   padding: 12px;
 }
 
-.composer textarea::placeholder {
-  color: var(--muted);
-}
+.composer textarea::placeholder { color: var(--muted); }
 
 .send {
   width: 43px;
@@ -291,10 +276,7 @@ h1 span {
   font-size: 12px;
 }
 
-h2 {
-  font-size: 25px;
-  margin: 9px 0;
-}
+h2 { font-size: 25px; margin: 9px 0; }
 
 .pill {
   font-size: 10px;
@@ -318,10 +300,7 @@ h2 {
   overflow: hidden;
 }
 
-.preview span {
-  font-size: 35px;
-  color: var(--accent);
-}
+.preview span { font-size: 35px; color: var(--accent); }
 
 .preview img {
   width: 100%;
@@ -336,9 +315,7 @@ h2 {
   margin-top: 17px;
 }
 
-.template-grid button {
-  text-align: left;
-}
+.template-grid button { text-align: left; }
 
 footer {
   text-align: center;
@@ -348,33 +325,14 @@ footer {
 }
 
 @media(max-width:650px) {
-  .app-shell {
-    width: min(100% - 22px, 1050px);
-  }
-
-  .welcome {
-    padding: 55px 2px 30px;
-  }
-
-  .quick-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .chat-panel, .studio {
-    padding: 15px;
-  }
-
-  .bubble {
-    max-width: 90%;
-  }
+  .app-shell { width: min(100% - 22px, 1050px); }
+  .welcome { padding: 55px 2px 30px; }
+  .quick-grid { grid-template-columns: repeat(2, 1fr); }
+  .chat-panel, .studio { padding: 15px; }
+  .bubble { max-width: 90%; }
 }
 
 @media(max-width:380px) {
-  h1 {
-    font-size: 38px;
-  }
-
-  .composer {
-    gap: 5px;
-  }
+  h1 { font-size: 38px; }
+  .composer { gap: 5px; }
 }
