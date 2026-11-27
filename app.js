@@ -26,13 +26,24 @@ function addMessage(text, who = 'assistant') {
   messages.scrollTop = messages.scrollHeight;
 }
 
-async function sendMessage(text) {
-  addMessage(text, 'user');
+async const API_URL =
+  'https://ayan-ai-backend.ayanxyz2008.workers.dev/api/chat';
 
-  const loading = document.createElement('div');
-  loading.className = 'msg assistant';
-  loading.textContent = 'AYAN AI is thinking...';
-  messages.append(loading);
+async function send(text) {
+  text = (text || promptBox.value).trim();
+  if (!text) return;
+
+  $('#welcome').style.display = 'none';
+
+  addMessage(text, 'user');
+  history.push({ role: 'user', text });
+  persist();
+  promptBox.value = '';
+
+  const loading = addMessage(
+    'AYAN AI is thinking...',
+    'assistant'
+  );
 
   try {
     const response = await fetch(API_URL, {
@@ -40,6 +51,34 @@ async function sendMessage(text) {
       headers: {
         'Content-Type': 'application/json'
       },
+      body: JSON.stringify({ message: text })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || 'AI connection failed');
+    }
+
+    const reply = data.reply;
+
+    if (!reply) throw new Error('Empty AI response');
+
+    loading.textContent = reply;
+
+    history.push({
+      role: 'assistant',
+      text: reply
+    });
+
+    persist();
+
+  } catch (error) {
+    console.error(error);
+    loading.textContent =
+      'AYAN AI could not connect. Please try again.';
+  }
+},
       body: JSON.stringify({
         message: text
       })
