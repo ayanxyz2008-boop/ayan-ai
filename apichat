@@ -1,73 +1,22 @@
-import express from "express";
+import { GoogleGenAI } from "@google/genai";
 
-const app = express();
-app.use(express.json());
-
-// 1. Declare tools using JSON Schema
-const tools = [
-  {
-    type: "function",
-    function: {
-      name: "fetch_live_weather",
-      description: "Get current weather for a city. Use only for real-time weather queries.",
-      parameters: {
-        type: "object",
-        properties: {
-          city: { type: "string", description: "City name, e.g. Kolkata" }
-        },
-        required: ["city"],
-        additionalProperties: false
-      }
-    }
+export default async function handler(req, res) {
+  if (req.method !== "POST") {
+    return res.status(405).json({ error: "Method not allowed" });
   }
-];
 
-// 2. Execute external APIs on the server
-async function runTool(name, args) {
-  if (name === "fetch_live_weather") {
-    const res = await fetch(
-      `https://api.example.com/v1/weather?q=${encodeURIComponent(args.city)}`,
-      { headers: { "x-api-key": process.env.WEATHER_API_KEY }, signal: AbortSignal.timeout(5000) }
-    );
-    if (!res.ok) {
-      return { error: `Weather API failed with status ${res.status}` };
-    }
-    return await res.json();
-  }
-  return { error: `Unknown tool: ${name}` };
-}
-
-// 3. /api/chat endpoint with a bounded tool loop
-app.post("/api/chat", async (req, res) => {
   try {
-    const messages = [
-      { role: "system", content: "You are Ayan AI. Use tools for live data instead of guessing." },
-      ...(req.body.messages ?? [])
-    ];
+    const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+    const messages = req.body.messages || [];
+    const lastMessage = messages[messages.length - 1]?.content || req.body.message || "Hello";
 
-    for (let step = 0; step < 6; step++) {
-      const modelResponse = await callYourModelApi({ messages, tools });
-      messages.push(modelResponse.message);
+    const response = await ai.models.generateContent({
+      model: "gemini-2.5-flash",
+      contents: lastMessage,
+    });
 
-      const toolCalls = modelResponse.message.tool_calls ?? [];
-      if (toolCalls.length === 0) {
-        return res.json({ reply: modelResponse.message.content, messages });
-      }
-
-      // Run requested tools and return each result with its matching call ID
-      for (const call of toolCalls) {
-        const parsedArgs = JSON.parse(call.function.arguments || "{}");
-        const result = await runTool(call.function.name, parsedArgs);
-        messages.push({
-          role: "tool",
-          tool_call_id: call.id,
-          content: JSON.stringify(result)
-        });
-      }
-    }
-
-    res.status(504).json({ error: "Tool calling loop reached maximum steps." });
-  } catch (err) {
-    res.status(500).json({ error: "Failed to process chat request." });
+    return res.status(200).json({ reply: response.text });
+  } catch (error) {
+    return res.status(500).json({ error: error.message });
   }
-});
+}
