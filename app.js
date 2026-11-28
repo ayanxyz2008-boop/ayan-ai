@@ -25,8 +25,7 @@ function addMessage(text, who = 'assistant') {
   messages.scrollTop = messages.scrollHeight;
 }
 
-async const API_URL =
-  'https://ayan-ai-backend.ayanxyz2008.workers.dev/api/chat';
+async const API_URL ='/api/chat';
 
 async function send(text) {
   text = (text || promptBox.value).trim();
