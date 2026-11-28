@@ -3,8 +3,7 @@ const form = document.querySelector('#chatForm');
 const input = document.querySelector('#prompt');
 const settings = document.querySelector('#settings');
 
-const API_URL =
-  'https://ayan-ai-backend.ayanxyz2008.workers.dev/api/chat';
+const API_URL ='/api/chat';
 
 function addMessage(text, who = 'assistant') {
   const row = document.createElement('div');
